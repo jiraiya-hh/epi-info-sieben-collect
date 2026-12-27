@@ -35,7 +35,7 @@ object Defaults {
             hashMap[ProjectKeys.KEY_METADATA_PHONENUMBER] = ""
             hashMap[ProjectKeys.KEY_METADATA_EMAIL] = ""
             // identity_preferences.xml
-            hashMap[ProjectKeys.KEY_ANALYTICS] = false
+            hashMap[ProjectKeys.KEY_ANALYTICS] = true
             // server_preferences.xml
             hashMap[ProjectKeys.KEY_PROTOCOL] = ProjectKeys.PROTOCOL_SERVER
             // user_interface_preferences.xml

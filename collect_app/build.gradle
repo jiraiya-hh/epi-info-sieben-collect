@@ -280,6 +280,7 @@ dependencies {
     implementation libs.playServicesMaps
     implementation libs.playServicesLocation
     implementation libs.playServicesOssLicenses
+    implementation libs.guava // came with Firebase before
 
     implementation (libs.persianJodaTime) {
         exclude group: "com.android.support"

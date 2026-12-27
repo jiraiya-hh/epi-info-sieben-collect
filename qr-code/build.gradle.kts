@@ -47,11 +47,8 @@ dependencies {
     implementation(project(":strings"))
 
     implementation(libs.zxingAndroidEmbedded)
-    implementation(libs.mlkit.barcodescanning)
     implementation(libs.androidxLifecycleRuntimeKtx)
     implementation(libs.androidMaterial)
-    implementation(libs.cameraxView)
-    implementation(libs.camera.mlkit.vision)
 
     val composeBom = platform(libs.androidxComposeBom)
     implementation(composeBom)

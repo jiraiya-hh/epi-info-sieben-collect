@@ -69,7 +69,6 @@ import org.odk.collect.maplibre.MapLibreDependencyComponentProvider;
 import org.odk.collect.projects.DaggerProjectsDependencyComponent;
 import org.odk.collect.projects.ProjectsDependencyComponent;
 import org.odk.collect.projects.ProjectsDependencyComponentProvider;
-import org.odk.collect.qrcode.mlkit.MlKitBarcodeScannerViewFactory;
 import org.odk.collect.selfiecamera.DaggerSelfieCameraDependencyComponent;
 import org.odk.collect.selfiecamera.SelfieCameraDependencyComponent;
 import org.odk.collect.selfiecamera.SelfieCameraDependencyComponentProvider;
@@ -142,7 +141,6 @@ public class Collect extends Application implements
                     applicationComponent.applicationInitializer().initialize();
                     fixGoogleBug154855417();
                     CollectStrictMode.enable();
-                    MlKitBarcodeScannerViewFactory.init(this);
                 }
         );
     }
