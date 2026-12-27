@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Made by sieben/names.py -->
+<resources>
+    <string name="geo_exit_warning">Fortryd ændringer og returnér til EpiInfoSieben Collect?</string>
+</resources>

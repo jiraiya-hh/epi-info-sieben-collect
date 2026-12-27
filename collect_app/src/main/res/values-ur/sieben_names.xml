@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Made by sieben/names.py -->
+<resources>
+    <string name="wrong_project_selected_for_form">اس فارم کو کھولنے کے لئے پہلے EpiInfoSieben Collect کھولیں اور اس پراجیکٹ کا انتخاب کریں جس میں یہ موجود ہے۔</string>
+    <string name="app_not_configured">EpiInfoSieben Collect ابھی تک Configure نہیں کیا گیا۔ براہ مہربانی EpiInfoSieben Collect کو کھولیں اور سیٹنگ کریں۔
+
+اگر آپ نے کسی Shortcut پہ کلک کیا ہے، تو آپ کوEpiInfoSieben Collect سیٹ کرنے کی بعد اس کو دوبارہ بنانا پڑے گا۔</string>
+    <string name="permission_dialog_text">آپ سے پوچھا جائے گا کہ EpiInfoSieben Collect نیچے دی گئی چیزوں کو استعمال کر سکتا ہے۔ اگر آپ مطمئن ہیں تو Allow کا بٹن دبایئں۔</string>
+</resources>

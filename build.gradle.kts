@@ -15,8 +15,6 @@ buildscript {
 
     dependencies {
         classpath(libs.gradle)
-        classpath(libs.googleServices)
-        classpath(libs.firebaseCrashlyticsGradle)
         classpath(libs.kotlinGradlePlugin)
         classpath(libs.ktlintGradle)
         classpath(libs.gradleVersionsPlugin)

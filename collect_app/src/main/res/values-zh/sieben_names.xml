@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Made by sieben/names.py -->
+<resources>
+    <string name="form_update_error_massage">重启EpiInfoSieben Collect以重试</string>
+    <string name="wrong_project_selected_for_form">要打开此表单，必须首先打开EpiInfoSieben Collect应用并切换到包含它的项目。</string>
+    <string name="unrecognized_entity_version">此表单不受当前版本的 EpiInfoSieben Collect。请升级 Collect应用。
+如果问题仍然存在，请告知收集您数据的人员。
+
+表单实体规范版本：1%s</string>
+    <string name="permission_dialog_text">您将被要求允许 EpiInfoSieben Collect 访问以下功能，如果您想使用它们，请选择“允许”。</string>
+</resources>

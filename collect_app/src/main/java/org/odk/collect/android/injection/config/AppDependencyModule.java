@@ -18,7 +18,6 @@ import org.javarosa.core.reference.ReferenceManager;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import org.odk.collect.analytics.Analytics;
-import org.odk.collect.analytics.BlockableFirebaseAnalytics;
 import org.odk.collect.analytics.NoopAnalytics;
 import org.odk.collect.android.BuildConfig;
 import org.odk.collect.android.R;
@@ -94,7 +93,6 @@ import org.odk.collect.androidshared.system.BroadcastReceiverRegister;
 import org.odk.collect.androidshared.system.BroadcastReceiverRegisterImpl;
 import org.odk.collect.androidshared.system.IntentLauncher;
 import org.odk.collect.androidshared.system.IntentLauncherImpl;
-import org.odk.collect.androidshared.system.TamperDetector;
 import org.odk.collect.androidshared.utils.ScreenUtils;
 import org.odk.collect.androidshared.utils.SettingsUniqueIdGenerator;
 import org.odk.collect.androidshared.utils.UniqueIdGenerator;
@@ -206,14 +204,9 @@ public class AppDependencyModule {
 
     @Provides
     @Singleton
-    public Analytics providesAnalytics(Application application) {
-        try {
-            boolean isTampered = TamperDetector.isTampered(application, BuildConfig.SIGNATURE);
-            return new BlockableFirebaseAnalytics(application, !isTampered);
-        } catch (IllegalStateException e) {
-            // Couldn't setup Firebase so use no-op instance
-            return new NoopAnalytics();
-        }
+    public Analytics providesAnalytics() {
+        // Sieben: this app reports to nobody
+        return new NoopAnalytics();
     }
 
     @Provides

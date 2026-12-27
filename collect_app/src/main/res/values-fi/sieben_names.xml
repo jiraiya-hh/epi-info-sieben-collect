@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Made by sieben/names.py -->
+<resources>
+    <string name="geo_exit_warning">Hylätäänkö muutokset ja palataan EpiInfoSieben Collect:hon?</string>
+    <string name="form_update_error_massage">Avaa EpiInfoSieben Collect yrittääksesi uudestaan</string>
+    <string name="wrong_project_selected_for_form">Avataksesi tämän lomakkeen, avaa ensin EpiInfoSieben Collect ja vaihda projektiin johon se sisältyy.</string>
+    <string name="app_not_configured">EpiInfoSieben Collect ei ole konfiguroitu. Yritä avata EpiInfoSieben Collect ja konfiguroida sitä.\n\nJos käytit pikakuvaketta, saatat joutua luomaan sen uudelleen kun EpiInfoSieben Collect on konfiguroitu.</string>
+    <string name="unrecognized_entity_version">Tätä lomaketta ei tueta tässä EpiInfoSieben Collect -versiossa. Ole hyvä ja päivitä Collect. Jos ongelma jatkuu, ilmoita siitä henkilölle, joka pyysi sinua keräämään dataa.\n\nForm Entities spec versio: %s</string>
+    <string name="permission_dialog_text">Sinulta tullaan pyytämään lupaa EpiInfoSieben Collectille pääsy toimintoihin alla, valitse \"Salli\" jos haluat käyttää niitä.</string>
+</resources>

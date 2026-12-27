@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Made by sieben/names.py -->
+<resources>
+    <string name="geo_exit_warning">放棄更改並返回 EpiInfoSieben Collect？</string>
+    <string name="wrong_project_selected_for_form">要打開此表單，必須首先開啟 EpiInfoSieben Collect 並切換到包含它的項目。</string>
+    <string name="app_not_configured">尚未配置 EpiInfoSieben Collect 。嘗試開啟 EpiInfoSieben Collect 進行設定。\n\n如果您點選了快捷方式，您可能需要在配置 EpiInfoSieben Collect 後重新建立它。</string>
+    <string name="unrecognized_entity_version">此版本的 EpiInfoSieben Collect 不支援此表格。請升級Collect。如果您仍然遇到此問題，請將其報告給要求您收集資料的人員。\n\nForm Entities spec version: %s</string>
+    <string name="permission_dialog_text">您將被要求允許 EpiInfoSieben Collect 存取以下功能，如果您想使用它們，請選擇「允許」。</string>
+</resources>

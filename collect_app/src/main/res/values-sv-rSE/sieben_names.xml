@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Made by sieben/names.py -->
+<resources>
+    <string name="geo_exit_warning">Vill du förkasta ändringarna och återgå till EpiInfoSieben Collect?</string>
+    <string name="form_update_error_massage">Öppna EpiInfoSieben Collect för att försöka igen</string>
+    <string name="wrong_project_selected_for_form">Öppna först EpiInfoSieben Collect och byt till det projekt som formuläret tillhör. Sedan kan du öppna formuläret.</string>
+    <string name="app_not_configured">EpiInfoSieben Collect har inte konfigurerats. Öppna appen och konfigurera den.\n\nOm du tryckte på en genväg kan du behöva skapa den på nytt efteråt.</string>
+    <string name="unrecognized_entity_version">Den här versionen av EpiInfoSieben Collect stöder inte formuläret. Uppdatera Collect. Kontakta den som bad dig samla in data om problemet kvarstår.\n\nVersion av entitetsspecifikationen i formuläret: %s</string>
+    <string name="permission_dialog_text">EpiInfoSieben Collect kommer att be om åtkomst till funktionerna nedan. Välj ”Tillåt” för de funktioner du vill använda.</string>
+</resources>

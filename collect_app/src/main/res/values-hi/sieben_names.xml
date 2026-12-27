@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Made by sieben/names.py -->
+<resources>
+    <string name="geo_exit_warning">परिवर्तनों को रद्द करें और वापस EpiInfoSieben Collect पर लौटें?</string>
+    <string name="form_update_error_massage">फिर से कोशिश करने के लिए EpiInfoSieben Collect खोलें</string>
+</resources>

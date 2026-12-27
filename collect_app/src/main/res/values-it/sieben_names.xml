@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Made by sieben/names.py -->
+<resources>
+    <string name="geo_exit_warning">Vuoi scartare le modifiche e ritornare ad EpiInfoSieben Collect?</string>
+    <string name="form_update_error_massage">Apri EpiInfoSieben Collect per riprovare</string>
+    <string name="wrong_project_selected_for_form">Per aprire questo modulo, devi prima aprire EpiInfoSieben Collect e passare al progetto che lo contiene.</string>
+    <string name="app_not_configured">EpiInfoSieben Collect non è stato configurato. Prova ad aprire EpiInfoSieben Collect e a configurarlo.\n\nSe hai toccato un collegamento, potrebbe essere necessario ricrearlo dopo aver configurato EpiInfoSieben Collect.</string>
+    <string name="unrecognized_entity_version">Questo formulario non è supportato da questa versione di EpiInfoSieben Collect. Aggiornare Collect. Se continuate a riscontrare questo problema, segnalatelo alla persona che vi ha chiesto di raccogliere i dati.\n\nForm Entities spec version: %s</string>
+    <string name="permission_dialog_text">Ti verrà chiesto di consentire a EpiInfoSieben Collect di accedere alle funzionalità seguenti, seleziona \"consenti\" se desideri utilizzarle.</string>
+</resources>

@@ -35,7 +35,7 @@ object Defaults {
             hashMap[ProjectKeys.KEY_METADATA_PHONENUMBER] = ""
             hashMap[ProjectKeys.KEY_METADATA_EMAIL] = ""
             // identity_preferences.xml
-            hashMap[ProjectKeys.KEY_ANALYTICS] = true
+            hashMap[ProjectKeys.KEY_ANALYTICS] = false
             // server_preferences.xml
             hashMap[ProjectKeys.KEY_PROTOCOL] = ProjectKeys.PROTOCOL_SERVER
             // user_interface_preferences.xml
@@ -44,7 +44,7 @@ object Defaults {
             hashMap[ProjectKeys.KEY_NAVIGATION] = ProjectKeys.NAVIGATION_BOTH
             hashMap[ProjectKeys.KEY_EXTERNAL_APP_RECORDING] = false
             // map_preferences.xml
-            hashMap[ProjectKeys.KEY_BASEMAP_SOURCE] = ProjectKeys.BASEMAP_SOURCE_GOOGLE
+            hashMap[ProjectKeys.KEY_BASEMAP_SOURCE] = ProjectKeys.BASEMAP_SOURCE_OSM
             hashMap[ProjectKeys.KEY_CARTO_MAP_STYLE] = "positron"
             hashMap[ProjectKeys.KEY_USGS_MAP_STYLE] = "topographic"
             hashMap[ProjectKeys.KEY_GOOGLE_MAP_STYLE] = GoogleMap.MAP_TYPE_NORMAL.toString()

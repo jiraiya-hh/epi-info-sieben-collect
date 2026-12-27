@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Made by sieben/names.py -->
+<resources>
+    <string name="geo_exit_warning">Отказаться от изменений и вернуться к EpiInfoSieben Collect?</string>
+    <string name="wrong_project_selected_for_form">Чтобы открыть эту форму, необходимо сначала открыть EpiInfoSieben Collect и переключиться на проект, который ее содержит.</string>
+    <string name="app_not_configured">EpiInfoSieben Collect не настроен. Попробуйте открыть EpiInfoSieben Collect и настроить его.\n\nЕсли вы нажали на ярлык, вам может потребоваться создать его заново после настройки EpiInfoSieben Collect.</string>
+    <string name="unrecognized_entity_version">Эта форма не поддерживается этой версией EpiInfoSieben Collect. Пожалуйста, обновите программу. Если у вас продолжает возникать эта проблема, сообщите о ней тому, кто попросил вас собрать данные.\n\nВерсия Entities: %s</string>
+</resources>
