@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Made by sieben/names.py -->
 <resources>
+    <string name="save_all_answers">ذخیره</string>
+    <string name="save_as_draft">ذخیره</string>
     <string name="geo_exit_warning">تغییرات کنار بگذرید و به EpiInfoSieben Collect برگردید؟</string>
     <string name="wrong_project_selected_for_form">برای باز کردن این فرم، ابتدا باید EpiInfoSieben Collect را باز کنید و به پروژه ای که مربوط آن است بروید.</string>
     <string name="permission_dialog_text">از شما خواسته می شود که به EpiInfoSieben Collect اجازه دسترسی به ویژگی های زیر را بدهید، اگر می خواهید از آنها استفاده کنید، \"اجازه\" را انتخاب کنید.</string>
+    <string name="form_saved_as_draft">فرم شما ذخیره شد.</string>
 </resources>

@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Made by sieben/names.py -->
 <resources>
+    <string name="save_all_answers">រក្សាទុក</string>
+    <string name="save_as_draft">រក្សាទុក</string>
     <string name="geo_exit_warning">បោះបង់​ការផ្លាស់​ប្តូរ និងត្រឡប់ទៅកាន់ EpiInfoSieben Collect វិញ?</string>
 </resources>

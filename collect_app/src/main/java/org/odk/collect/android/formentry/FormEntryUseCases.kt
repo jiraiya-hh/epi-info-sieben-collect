@@ -24,6 +24,7 @@ import org.odk.collect.forms.FormsRepository
 import org.odk.collect.forms.instances.Instance
 import org.odk.collect.forms.instances.InstancesRepository
 import org.odk.collect.shared.debug.DebugLogger
+import org.odk.collect.shared.files.FileExt.saveToFile
 import java.io.File
 import java.io.IOException
 
@@ -142,7 +143,13 @@ object FormEntryUseCases {
                 entitiesRepository,
                 debugLogger
             )
-            saveFinalizedInstanceToDisk(formController)
+            try {
+                saveFinalizedInstanceToDisk(formController)
+            } catch (e: IOException) {
+                // the file still holds the draft
+                instancesRepository.save(instance)
+                throw e
+            }
             newInstance
         } else {
             instancesRepository.save(
@@ -188,13 +195,13 @@ object FormEntryUseCases {
     @JvmStatic
     private fun saveFinalizedInstanceToDisk(formController: FormController) {
         val payload = formController.getSubmissionXml()
-        FileUtils.write(formController.getInstanceFile(), payload!!.payloadBytes)
+        formController.getInstanceFile()!!.saveToFile(payload!!.payloadStream)
     }
 
     @JvmStatic
     private fun saveInstanceToDisk(formController: FormController) {
         val payload = formController.getFilledInFormXml()
-        FileUtils.write(formController.getInstanceFile(), payload.payloadBytes)
+        formController.getInstanceFile()!!.saveToFile(payload.payloadStream)
     }
 
     private fun getInstanceFromFormController(

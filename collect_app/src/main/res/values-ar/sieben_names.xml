@@ -4,5 +4,7 @@
     <string name="storage_runtime_permission_denied_desc">بدون هذه الأذونات لا يمكن لبرنامج EpiInfoSieben Collect الوصول إلى الاستمارات أو حفظ الإجابات. أعد فتح التطبيق عندما تكون مستعدًا لمنحهم.</string>
     <string name="camera_runtime_permission_denied_desc">بدون هذا الإذن لا يمكن لبرنامج EpiInfoSieben Collect الوصول إلى الكاميرا. يرجى المحاولة مرة أخرى عندما تكون مستعدًا لمنحه.</string>
     <string name="record_audio_runtime_permission_denied_desc">بدون هذا الإذن لا يمكن لبرنامج EpiInfoSieben Collect الوصول إلى الميكروفون. يرجى المحاولة مرة أخرى عندما تكون مستعدًا لمنحه.</string>
+    <string name="save_all_answers">حفظ</string>
+    <string name="save_as_draft">حفظ</string>
     <string name="geo_exit_warning">تجاهل التعديلات والعودة إلى EpiInfoSieben Collect؟</string>
 </resources>

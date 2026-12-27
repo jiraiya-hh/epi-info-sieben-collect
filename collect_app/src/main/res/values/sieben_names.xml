@@ -1,11 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Made by sieben/names.py -->
 <resources>
+    <string name="review_data">Records to send</string>
+    <string name="save_all_answers">Save</string>
+    <string name="save_as_draft">Save</string>
+    <string name="save_explanation">You can correct this record until you send it.</string>
+    <string name="save_explanation_with_last_saved">\'Last saved on\' EEE, MMM dd, yyyy \'at\' HH:mm\'. Save to keep your changes.\'</string>
     <string name="geo_exit_warning">Discard changes and return to EpiInfoSieben Collect?</string>
+    <string name="edit_data">See or correct</string>
     <string name="form_update_error_massage">Open EpiInfoSieben Collect to try again</string>
     <string name="wrong_project_selected_for_form">To open this form, you must first open EpiInfoSieben Collect and switch to the project that contains it.</string>
     <string name="app_not_configured">EpiInfoSieben Collect has not been configured. Try to open EpiInfoSieben Collect and configure it.\n\nIf you tapped on a shortcut, you might need to recreate it after configuring EpiInfoSieben Collect.</string>
     <string name="unrecognized_entity_version">This form is not supported by this version of EpiInfoSieben Collect. Please upgrade Collect. If you keep having this problem, report it to the person who asked you to collect data.\n\nForm Entities spec version: %s</string>
     <string name="permission_dialog_text">You will be asked to allow EpiInfoSieben Collect access to the features below, select “allow” if you want to use them.</string>
+    <string name="form_saved_as_draft">Your form was saved.</string>
+    <string name="empty_list_of_drafts_title">No records to send</string>
+    <string name="empty_list_of_drafts_subtitle">The records you save appear here</string>
     <string name="collect_app_name" translatable="false">EpiInfoSieben Collect</string>
 </resources>

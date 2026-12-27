@@ -7,6 +7,6 @@
         android:id="@+id/fragment_container"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:name="org.odk.collect.android.mainmenu.MainMenuFragment"/>
+        android:name="io.github.jiraiya_hh.epiinfosieben.collect.HomeFragment"/>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

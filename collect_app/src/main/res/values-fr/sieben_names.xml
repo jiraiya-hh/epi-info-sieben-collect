@@ -1,8 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Made by sieben/names.py -->
 <resources>
+    <string name="save_all_answers">Enregistrer</string>
+    <string name="save_as_draft">Enregistrer</string>
     <string name="form_update_error_massage">Ouvrez EpiInfoSieben Collect pour réessayer</string>
     <string name="wrong_project_selected_for_form">Pour ouvrir ce formulaire, vous devez d\'abord ouvrir EpiInfoSieben Collect et basculer sur le projet qui le contient.</string>
     <string name="app_not_configured">EpiInfoSieben Collect n\'a pas été configuré. Essayez d\'ouvrir EpiInfoSieben Collect et configure le.\n\nSi vous avez cliqué sur un raccourci, vous devrez le recréer après avoir configuré EpiInfoSieben Collect.</string>
     <string name="permission_dialog_text">Il vous sera demandé d\'autoriser EpiInfoSieben Collect à accéder aux fonctions ci-dessous, sélectionnez \"autoriser\" si vous souhaitez les utiliser.</string>
+    <string name="form_saved_as_draft">Votre formulaire a été enregistré.</string>
 </resources>

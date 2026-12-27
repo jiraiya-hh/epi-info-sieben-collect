@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The words of our own screens. Short, and the same words everywhere. -->
+<resources>
+    <string name="sieben_new_record">New record</string>
+    <string name="sieben_send">Send</string>
+    <string name="sieben_send_again">Send again</string>
+    <string name="sieben_send_others">Send the rest</string>
+    <string name="sieben_correct">Correct</string>
+    <string name="sieben_see">See or correct</string>
+    <string name="sieben_locking">Locking the records…</string>
+    <string name="sieben_once">After Send, a record cannot be corrected on this phone.</string>
+    <string name="sieben_wait">The base sends a receipt. Send again only if the base did not get the file.</string>
+    <string name="sieben_delete">Delete a record</string>
+    <string name="sieben_save">Save</string>
+    <string name="sieben_failed">This did not work. Try again. (%s)</string>
+    <string name="sieben_later">Later</string>
+    <string name="sieben_open_file">Open a file from the base</string>
+    <string name="sieben_nothing_yet">The base sends you a form file, by a messenger or by email. Open that file here.</string>
+    <string name="sieben_form_ready">The form is on this phone. You can fill it in without internet.</string>
+    <string name="sieben_who">Your name or place</string>
+    <string name="sieben_who_why">The base sees it with your records. You type it once.</string>
+    <string name="sieben_send_how">Send to the base with</string>
+    <string name="sieben_nothing_to_send">There is nothing to send.</string>
+    <string name="sieben_no_file">This file cannot be opened.</string>
+    <string name="sieben_bad_form">The form could not be put on this phone. Ask the base to send it again.</string>
+    <string name="sieben_no_room">The phone is full. Nothing is lost. Make some room, then try again.</string>
+    <string name="sieben_no_files_app">This phone has no app to choose a file. Open the file in your messenger instead.</string>
+    <string name="sieben_not_listening">The records could not be locked for sending. They are safe on this phone. Restart the phone, then try again.</string>
+    <plurals name="sieben_open">
+        <item quantity="one">%d record to send</item>
+        <item quantity="other">%d records to send</item>
+    </plurals>
+    <plurals name="sieben_no_receipt">
+        <item quantity="one">%d record: no receipt from the base yet</item>
+        <item quantity="other">%d records: no receipt from the base yet</item>
+    </plurals>
+    <plurals name="sieben_arrived">
+        <item quantity="one">The base has %d record</item>
+        <item quantity="other">The base has %d records</item>
+    </plurals>
+    <plurals name="sieben_receipt">
+        <item quantity="one">The base has %1$d of your records (%2$s).</item>
+        <item quantity="other">The base has %1$d of your records (%2$s).</item>
+    </plurals>
+    <plurals name="sieben_need_answer">
+        <item quantity="one">%d record needs checking: an answer is missing or wrong.</item>
+        <item quantity="other">%d records need checking: an answer is missing or wrong.</item>
+    </plurals>
+    <plurals name="sieben_left">
+        <item quantity="one">%d record could not be locked for sending. It is safe on this phone. Try again.</item>
+        <item quantity="other">%d records could not be locked for sending. They are safe on this phone. Try again.</item>
+    </plurals>
+</resources>

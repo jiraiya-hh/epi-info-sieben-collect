@@ -38,17 +38,27 @@ object FileExt {
         deleteRecursively()
     }
 
+    /**
+     * Whole or not at all: on a full disk, or when the phone goes off in between, the file keeps
+     * what it had. The new text waits beside it under a hidden name, which is never sent.
+     */
     @Throws(IOException::class)
     @JvmStatic
     fun File.saveToFile(inputStream: InputStream) {
-        if (exists() && !delete()) {
-            throw IOException("Cannot overwrite $absolutePath. Perhaps the file is locked?")
-        }
-
-        inputStream.use { input ->
-            outputStream().use { output ->
-                input.copyTo(output)
+        val new = File(absoluteFile.parentFile, ".$name.new")
+        try {
+            inputStream.use { input ->
+                new.outputStream().use { output ->
+                    input.copyTo(output)
+                    output.fd.sync()
+                }
             }
+            if (!new.renameTo(this)) {
+                throw IOException("Cannot overwrite $absolutePath. Perhaps the file is locked?")
+            }
+        } catch (e: IOException) {
+            new.delete()
+            throw e
         }
     }
 }

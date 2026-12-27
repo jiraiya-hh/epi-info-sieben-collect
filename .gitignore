@@ -58,3 +58,6 @@ apks
 # Empty side effect of writing dependency locks
 settings-gradle.lockfile
 
+
+# made by sieben/core.sh
+collect_app/src/main/jniLibs/

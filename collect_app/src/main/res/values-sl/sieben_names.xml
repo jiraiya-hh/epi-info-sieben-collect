@@ -1,8 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Made by sieben/names.py -->
 <resources>
+    <string name="save_all_answers">Shrani</string>
+    <string name="save_as_draft">Shrani</string>
     <string name="geo_exit_warning">Želite zavreči spremembe in se vrniti v EpiInfoSieben Collect?</string>
     <string name="wrong_project_selected_for_form">Za odprtje tega obrazca morate najprej odpreti EpiInfoSieben Collect in preklopiti na projekt, ki ga vsebuje.</string>
     <string name="app_not_configured">EpiInfoSieben Collect ni bil pravilno konfiguriran. Poskusite odpreti EpiInfoSieben Collect in ga konfigurirati.\n\nČe ste tapnili na bližnjico, jo boste morda morali ponovno ustvariti po konfiguriranju EpiInfoSieben Collect.</string>
     <string name="permission_dialog_text">Če želite dovoliti dostop EpiInfoSieben Collect do spodaj navedenih funkcij, izberite \"dovoli\", če jih želite uporabljati.</string>
+    <string name="form_saved_as_draft">Vaš obrazec je bil shranjen.</string>
 </resources>

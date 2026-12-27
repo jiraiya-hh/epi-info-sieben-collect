@@ -5,6 +5,8 @@
     <string name="location_runtime_permissions_denied_desc">Sem a permissão de <b> Precise Location </b>, o EpiInfoSieben Collect não consegue registrar a sua localização. Por favor, tente novamente quando estiver pronto para conceder a permissão.</string>
     <string name="camera_runtime_permission_denied_desc">Sem esta permissão, o EpiInfoSieben Collect não consegue acessar sua câmera. Por favor, tente novamente quando estiver pronto a concedê-la.</string>
     <string name="record_audio_runtime_permission_denied_desc">Sem esta permissão, o EpiInfoSieben Collect não consegue acessar seu microfone. Por favor, tente novamente quando estiver pronto a concedê-la.</string>
+    <string name="save_all_answers">Salvar</string>
+    <string name="save_as_draft">Salvar</string>
     <string name="background_audio_permission_explanation">Esse formulário grava áudio em segundo plano. Você precisa dar permissão de acesso ao microfone para o EpiInfoSieben Collect. Se não permitir isso, você não poderá abrir esse formulário.</string>
     <string name="geo_exit_warning">Descartar mudanças e retornar ao EpiInfoSieben Collect?</string>
     <string name="form_update_error_massage">Abrir o EpiInfoSieben Collect para tentar novamente</string>
@@ -12,4 +14,5 @@
     <string name="app_not_configured">O EpiInfoSieben Collect não foi configurado. Tente abrir o EpiInfoSieben Collect e configurá-lo;\n\nSe você clicou em um atalho, você pode precisar recriá-lo depois de configurar o EpiInfoSieben Collect.</string>
     <string name="unrecognized_entity_version">Este formulário não é compatível com esta versão do EpiInfoSieben Collect. Por favor, atualize o EpiInfoSieben Collect. Se o problema persistir, informe a pessoa responsável pela coleta de dados.\n\nVersão de especificação das Entidades do Formulário: %s</string>
     <string name="permission_dialog_text">Você deverá permitir que o EpiInfoSieben Collect tenha acesso às configurações abaixo, selecione \"permitir\" se você deseja usá-las.</string>
+    <string name="form_saved_as_draft">Seu formulário foi salvo.</string>
 </resources>

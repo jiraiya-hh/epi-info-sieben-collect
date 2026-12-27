@@ -89,7 +89,7 @@ class InstancesDataService(
         return instances.flow(projectId)
     }
 
-    fun finalizeAllDrafts(projectId: String): FinalizeAllResult {
+    fun finalizeAllDrafts(projectId: String, which: (Instance) -> Boolean = { true }): FinalizeAllResult {
         val projectDependencyModule = projectDependencyModuleFactory.create(projectId)
         val instancesRepository = projectDependencyModule.instancesRepository
         val formsRepository = projectDependencyModule.formsRepository
@@ -104,7 +104,7 @@ class InstancesDataService(
             Instance.STATUS_INVALID,
             Instance.STATUS_VALID,
             Instance.STATUS_NEW_EDIT
-        )
+        ).filter(which)
 
         val result = instances.fold(FinalizeAllResult(0, 0, false)) { result, instance ->
             val formDefAndForm = FormEntryUseCases.loadFormDef(

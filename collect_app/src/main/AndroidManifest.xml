@@ -100,11 +100,31 @@ the specific language governing permissions and limitations under the License.
         </provider>
 
         <activity
+            android:name="io.github.jiraiya_hh.epiinfosieben.collect.OpenFileActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.Collect">
+            <intent-filter android:label="@string/collect_app_name">
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="application/*" />
+            </intent-filter>
+            <intent-filter android:label="@string/collect_app_name">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="content" android:mimeType="application/octet-stream" />
+            </intent-filter>
+        </activity>
+
+        <activity
             android:name=".activities.FirstLaunchActivity">
         </activity>
 
         <activity
             android:name=".mainmenu.MainMenuActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden"
             android:theme="@style/Theme.Collect.SplashScreen"
             android:exported="true">
             <intent-filter>

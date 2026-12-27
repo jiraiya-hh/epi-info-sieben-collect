@@ -1,10 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Made by sieben/names.py -->
 <resources>
+    <string name="save_all_answers">Speichern</string>
+    <string name="save_as_draft">Speichern</string>
     <string name="geo_exit_warning">Änderungen verwerfen und zu EpiInfoSieben Collect zurückkehren?</string>
     <string name="form_update_error_massage">EpiInfoSieben Collect öffnen um es erneut zu versuchen</string>
     <string name="wrong_project_selected_for_form">Um dieses Formular zu öffnen, müssen Sie zuerst EpiInfoSieben Collect öffnen und in das Projekt wechseln, in dem es enthalten ist.</string>
     <string name="app_not_configured">EpiInfoSieben Collect wurde nicht konfiguriert. Versuchen Sie EpiInfoSieben Collect zu öffnen und zu konfigurieren.\n\nWenn Sie auf eine Verknüpfung getippt haben, müssen Sie diese vielleicht nach der Konfiguration neu erstellen.</string>
     <string name="unrecognized_entity_version">Dieses Formular wird von dieser EpiInfoSieben Collect Version nicht unterstützt. Bitte Collect updaten. Falls dieses Problem weiterhin auftritt, melden Sie es der Person, die sie zur Datenerfassung beauftragt hat.\n\nForm Entities Spec Version: %s</string>
     <string name="permission_dialog_text">Sie werden aufgefordert, EpiInfoSieben Collect den Zugriff auf die unten aufgeführten Funktionen zu erlauben. Wählen Sie \"Zulassen\", wenn Sie sie nutzen möchten.</string>
+    <string name="form_saved_as_draft">Ihr Formular wurde gespeichert.</string>
 </resources>

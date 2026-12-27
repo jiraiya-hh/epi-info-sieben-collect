@@ -1,10 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Made by sieben/names.py -->
 <resources>
+    <string name="save_all_answers">Uložit</string>
+    <string name="save_as_draft">Uložit</string>
     <string name="geo_exit_warning">Zrušit změny a vrátit se do EpiInfoSieben Collect?</string>
     <string name="form_update_error_massage">Otevřete EpiInfoSieben Collect a zkuste to znovu</string>
     <string name="wrong_project_selected_for_form">Chcete-li otevřít tento formulář, musíte nejprve otevřít EpiInfoSieben Collect a přepnout na projekt, který jej obsahuje.</string>
     <string name="app_not_configured">EpiInfoSieben Collect nebyl nakonfigurován. Zkuste otevřít EpiInfoSieben Collect a nakonfigurovat jej.\n\nPokud jste klepli na zástupce, možná jej budete muset po konfiguraci EpiInfoSieben Collect znovu vytvořit.</string>
     <string name="unrecognized_entity_version">Tento formulář není v této verzi EpiInfoSieben Collect podporován. Upgradujte prosím aplikaci Collect. Pokud máte tento problém i nadále, nahlaste ho osobě, která vás požádala o sběr dat. \n\nVerze specifikace formulářových entit: %s</string>
     <string name="permission_dialog_text">Budete požádáni o povolení přístupu EpiInfoSieben Collect k níže uvedeným funkcím, pokud je chcete používat, vyberte možnost \"povolit\".</string>
+    <string name="form_saved_as_draft">Váš formulář byl uložen.</string>
 </resources>

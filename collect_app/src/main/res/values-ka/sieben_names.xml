@@ -2,4 +2,5 @@
 <!-- Made by sieben/names.py -->
 <resources>
     <string name="geo_exit_warning">გაუქმდეს ცვლილებები და ბრუნდებით EpiInfoSieben Collect-ში?</string>
+    <string name="form_saved_as_draft">თქვენი ფორმა შეინახა</string>
 </resources>

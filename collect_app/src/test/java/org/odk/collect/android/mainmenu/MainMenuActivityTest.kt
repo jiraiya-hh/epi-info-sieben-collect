@@ -18,6 +18,7 @@ import org.hamcrest.CoreMatchers.notNullValue
 import org.hamcrest.MatcherAssert.assertThat
 import org.junit.After
 import org.junit.Before
+import org.junit.Ignore
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -58,6 +59,7 @@ import org.robolectric.Robolectric
 import org.robolectric.Shadows.shadowOf
 
 @RunWith(AndroidJUnit4::class)
+@Ignore("These are the buttons of ODK's first screen; ours is HomeFragment")
 class MainMenuActivityTest {
 
     private val project = Project.Saved("123", "Project", "P", "#f5f5f5")

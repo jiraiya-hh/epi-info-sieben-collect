@@ -23,8 +23,24 @@ APP_ONLY = {"geo_exit_warning"}
 CREDIT = {"tell_your_friends", "tell_your_friends_msg", "leave_a_review_msg"}
 
 
-def ours(name, text):
-    """The text with our name, or None if it can stay."""
+# there is one way to keep a record, so "draft" has no meaning for the person
+SAVE = {"save_as_draft": "save", "save_all_answers": "save", "form_saved_as_draft": "form_saved"}
+
+# the same in whole sentences; other languages keep ODK's words until someone translates ours
+ENGLISH = {
+    "review_data": "Records to send",
+    "edit_data": "See or correct",
+    "save_explanation": "You can correct this record until you send it.",
+    "save_explanation_with_last_saved": r"\'Last saved on\' EEE, MMM dd, yyyy \'at\' HH:mm\'. Save to keep your changes.\'",
+    "empty_list_of_drafts_title": "No records to send",
+    "empty_list_of_drafts_subtitle": "The records you save appear here",
+}
+
+
+def ours(name, text, others):
+    """The text with our name, or None if it can stay. others: all texts of the language."""
+    if name in SAVE:
+        return others.get(SAVE[name])
     if name == "collect_app_name":
         return NAME
     if name in CREDIT:
@@ -38,13 +54,17 @@ def ours(name, text):
 def main():
     count = 0
     for folder in sorted(FROM.glob("values*")):
-        lines = []
+        texts = {}
         for file in sorted(folder.glob("*.xml")):
-            for name, text in STRING.findall(file.read_text(encoding="utf-8")):
-                new = ours(name, text)
-                if new is not None:
-                    fixed = ' translatable="false"' if name == "collect_app_name" else ""
-                    lines.append(f'    <string name="{name}"{fixed}>{new}</string>\n')
+            texts.update(STRING.findall(file.read_text(encoding="utf-8")))
+        lines = []
+        for name, text in texts.items():
+            new = ours(name, text, texts)
+            if folder.name == "values":
+                new = ENGLISH.get(name, new)
+            if new is not None:
+                fixed = ' translatable="false"' if name == "collect_app_name" else ""
+                lines.append(f'    <string name="{name}"{fixed}>{new}</string>\n')
         target = TO / folder.name / "sieben_names.xml"
         if lines:
             target.parent.mkdir(exist_ok=True)

@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Made by sieben/names.py -->
 <resources>
+    <string name="save_all_answers">Simpan</string>
+    <string name="save_as_draft">Simpan</string>
     <string name="geo_exit_warning">Buang perubahan dan kembali ke EpiInfoSieben Collect?</string>
     <string name="form_update_error_massage">Buka EpiInfoSieben Collect untuk mencoba lagi</string>
     <string name="unreachable_error">EpiInfoSieben Collect tidak dapat menghubung server di %s. Apakah anda sudah memasukkan URL dengan benar?</string>
@@ -8,4 +10,5 @@
     <string name="wrong_project_selected_for_form">Untuk membuka formulir ini, Anda harus membuka EpiInfoSieben Collect dan beralih ke proyek yang memuatnya.</string>
     <string name="app_not_configured">EpiInfoSieben Collect belum dikonfigurasi. Cobalah membuka EpiInfoSieben Collect dan mengatur konfigurasinya.\n\nJika anda mengetuk pintasan, anda mungkin perlu membuatnya kembali setelah mengkonfigurasi EpiInfoSieben Collect.</string>
     <string name="permission_dialog_text">Anda akan diminta untuk mengizinkan EpiInfoSieben Collect mengakses fitur-fitur di bawah ini, pilih “izinkan” jika anda ingin menggunakannya.</string>
+    <string name="form_saved_as_draft">Formulir anda telah disimpan.</string>
 </resources>
