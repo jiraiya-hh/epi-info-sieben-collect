@@ -2,13 +2,20 @@
 <!-- Made by sieben/names.py -->
 <resources>
     <string name="review_data">Records to send</string>
+    <string name="storage_runtime_permission_denied_desc">Without these permissions EpiInfoSieben Collect can\'t access your forms or save answers. Reopen the app when you are ready to grant them.</string>
+    <string name="location_runtime_permissions_denied_desc">Without the <b>Precise Location</b> permission EpiInfoSieben Collect can\'t record your location. Please try again when you are ready to grant it.</string>
+    <string name="camera_runtime_permission_denied_desc">Without this permission EpiInfoSieben Collect can\'t access the camera. Please try again when you are ready to grant it.</string>
+    <string name="record_audio_runtime_permission_denied_desc">Without this permission EpiInfoSieben Collect can\'t access the microphone. Please try again when you are ready to grant it.</string>
     <string name="save_all_answers">Save</string>
     <string name="save_as_draft">Save</string>
     <string name="save_explanation">You can correct this record until you send it.</string>
     <string name="save_explanation_with_last_saved">\'Last saved on\' EEE, MMM dd, yyyy \'at\' HH:mm\'. Save to keep your changes.\'</string>
+    <string name="background_audio_permission_explanation">This form records audio in the background. You must grant permission to use your microphone. If you do not, you will not be able to open this form.</string>
     <string name="geo_exit_warning">Discard changes and return to EpiInfoSieben Collect?</string>
     <string name="edit_data">See or correct</string>
     <string name="form_update_error_massage">Open EpiInfoSieben Collect to try again</string>
+    <string name="unreachable_error">EpiInfoSieben Collect can\'t reach the server at %s. Did you enter the URL correctly?</string>
+    <string name="security_error">EpiInfoSieben Collect can\'t connect securely to the server at %s. Did you enter the URL correctly?</string>
     <string name="wrong_project_selected_for_form">To open this form, you must first open EpiInfoSieben Collect and switch to the project that contains it.</string>
     <string name="app_not_configured">EpiInfoSieben Collect has not been configured. Try to open EpiInfoSieben Collect and configure it.\n\nIf you tapped on a shortcut, you might need to recreate it after configuring EpiInfoSieben Collect.</string>
     <string name="unrecognized_entity_version">This form is not supported by this version of EpiInfoSieben Collect. Please upgrade Collect. If you keep having this problem, report it to the person who asked you to collect data.\n\nForm Entities spec version: %s</string>

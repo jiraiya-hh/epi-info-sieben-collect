@@ -51,30 +51,50 @@ def ours(name, text, others):
     return new if new != text else None
 
 
+def texts_in(folder):
+    """All texts of one language, by name."""
+    texts = {}
+    for file in sorted(folder.glob("*.xml")):
+        texts.update(STRING.findall(file.read_text(encoding="utf-8")))
+    return texts
+
+
+def write(folder, new):
+    target = TO / folder / "sieben_names.xml"
+    if not new:
+        target.unlink(missing_ok=True)
+        return
+    lines = []
+    for name, text in new.items():
+        fixed = ' translatable="false"' if name == "collect_app_name" else ""
+        lines.append(f'    <string name="{name}"{fixed}>{text}</string>\n')
+    target.parent.mkdir(exist_ok=True)
+    head = '<?xml version="1.0" encoding="utf-8"?>\n<!-- Made by sieben/names.py -->\n'
+    target.write_text(head + "<resources>\n" + "".join(lines) + "</resources>\n", encoding="utf-8")
+
+
 def main():
-    count = 0
-    for folder in sorted(FROM.glob("values*")):
-        texts = {}
-        for file in sorted(folder.glob("*.xml")):
-            texts.update(STRING.findall(file.read_text(encoding="utf-8")))
-        lines = []
-        for name, text in texts.items():
-            new = ours(name, text, texts)
-            if folder.name == "values":
-                new = ENGLISH.get(name, new)
-            if new is not None:
-                fixed = ' translatable="false"' if name == "collect_app_name" else ""
-                lines.append(f'    <string name="{name}"{fixed}>{new}</string>\n')
-        target = TO / folder.name / "sieben_names.xml"
-        if lines:
-            target.parent.mkdir(exist_ok=True)
-            head = '<?xml version="1.0" encoding="utf-8"?>\n<!-- Made by sieben/names.py -->\n'
-            body = head + "<resources>\n" + "".join(lines) + "</resources>\n"
-            target.write_text(body, encoding="utf-8")
-            count += len(lines)
-        elif target.exists():
-            target.unlink()
-    print(f"{count} texts carry the name {NAME}")
+    english = texts_in(FROM / "values")
+    changed = {}
+    for folder in sorted(FROM.glob("values-*")):
+        texts = texts_in(folder)
+        new = {name: ours(name, text, texts) for name, text in texts.items() if name in english}
+        changed[folder.name] = {name: text for name, text in new.items() if text is not None}
+
+    # a text that we change in any language needs its English one beside it, changed or not
+    needed = {name for new in changed.values() for name in new}
+    changed["values"] = {}
+    for name, text in english.items():
+        new = ENGLISH.get(name, ours(name, text, english))
+        if new is None and name in needed:
+            new = re.sub(r"\b(ODK )?Collect\b", NAME, text)
+        if new is not None:
+            changed["values"][name] = new
+
+    for folder, new in changed.items():
+        write(folder, new)
+    count = sum(map(len, changed.values()))
+    print(f"{count} texts are ours")
     return 0 if count else 1
 
 

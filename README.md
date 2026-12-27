@@ -1,3 +1,23 @@
+# EpiInfoSieben Collect
+
+The phone part of [Epi Info Sieben](https://github.com/jiraiya-hh/epi-info-sieben-rust-rebuild), made from [ODK Collect](https://github.com/getodk/collect) v2026.4.1. It fills in forms without internet. Send locks the records in a file that only your base can open, and the base answers with a receipt.
+
+**This is not an app of the ODK team, and they do not support it.** ODK Collect is their work, under the Apache License 2.0, and so is this app. Thank you, ODK.
+
+What we changed:
+
+* One first screen: New record, Send, and what the base has. No projects or servers to set up.
+* A part written in Rust locks the records and reads the receipts. Its source is `epiinfo-rs/phone-helper` in the Epi Info Sieben repository; `sieben/core.sh` builds it into this app.
+* No Google reporting and no Google scanner. OpenStreetMap is the first map.
+* A record's file is replaced whole or not at all, so a full phone cannot spoil it.
+* Our own name, icon and app ID. `sieben/names.py` writes the texts that differ; run it after taking in a new ODK version.
+
+To build: `sieben/core.sh PATH/TO/epiinfo-rs/phone-helper`, then `./gradlew :collect_app:assembleRelease`.
+
+What follows is ODK Collect's own README.
+
+---
+
 # ODK Collect
 
 ![Platform](https://img.shields.io/badge/platform-Android-blue.svg)

@@ -13,9 +13,13 @@
     <string name="sieben_delete">Delete a record</string>
     <string name="sieben_save">Save</string>
     <string name="sieben_failed">This did not work. Try again. (%s)</string>
+    <string name="sieben_website">Epi Info Sieben</string>
+    <string name="sieben_website_summary">The program at the base. Free, and made for work without internet.</string>
+    <string name="sieben_odk">Made from ODK Collect</string>
+    <string name="sieben_odk_summary">ODK fills in and keeps the records. This app is not from the ODK team: ask us, not them, when something is wrong.</string>
     <string name="sieben_later">Later</string>
     <string name="sieben_open_file">Open a file from the base</string>
-    <string name="sieben_nothing_yet">The base sends you a form file, by a messenger or by email. Open that file here.</string>
+    <string name="sieben_nothing_yet">The base sends you a file that ends in .sieben, by a messenger or by email. Tap it there, or open it here.</string>
     <string name="sieben_form_ready">The form is on this phone. You can fill it in without internet.</string>
     <string name="sieben_who">Your name or place</string>
     <string name="sieben_who_why">The base sees it with your records. You type it once.</string>

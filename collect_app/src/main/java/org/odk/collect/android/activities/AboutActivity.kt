@@ -27,7 +27,6 @@ import org.odk.collect.android.R
 import org.odk.collect.android.adapters.AboutItemClickListener
 import org.odk.collect.android.adapters.AboutListAdapter
 import org.odk.collect.android.injection.DaggerUtils
-import org.odk.collect.androidshared.system.IntentLauncher
 import org.odk.collect.androidshared.ui.EdgeToEdge.setView
 import org.odk.collect.androidshared.ui.multiclicksafe.MultiClickGuard.allowClick
 import org.odk.collect.strings.localization.LocalizedActivity
@@ -36,10 +35,7 @@ import javax.inject.Inject
 
 class AboutActivity : LocalizedActivity(), AboutItemClickListener {
     private lateinit var websiteUri: Uri
-    private lateinit var forumUri: Uri
-
-    @Inject
-    lateinit var intentLauncher: IntentLauncher
+    private lateinit var odkUri: Uri
 
     @Inject
     lateinit var webPageService: WebPageService
@@ -56,8 +52,8 @@ class AboutActivity : LocalizedActivity(), AboutItemClickListener {
             itemAnimator = DefaultItemAnimator()
         }
 
-        websiteUri = Uri.parse(getString(org.odk.collect.strings.R.string.app_url))
-        forumUri = Uri.parse(getString(org.odk.collect.strings.R.string.forum_url))
+        websiteUri = Uri.parse(SIEBEN_URL)
+        odkUri = Uri.parse(getString(org.odk.collect.strings.R.string.app_url))
     }
 
     private fun initToolbar() {
@@ -70,68 +66,24 @@ class AboutActivity : LocalizedActivity(), AboutItemClickListener {
         if (allowClick(javaClass.name)) {
             when (position) {
                 0 -> webPageService.openWebPage(this, websiteUri)
-                1 -> webPageService.openWebPage(this, forumUri)
-                2 -> shareApp()
-                3 -> addReview()
-                4 -> startActivity(Intent(this, OssLicensesMenuActivity::class.java))
+                1 -> webPageService.openWebPage(this, odkUri)
+                2 -> startActivity(Intent(this, OssLicensesMenuActivity::class.java))
             }
         }
     }
 
-    private fun shareApp() {
-        val shareIntent = Intent(Intent.ACTION_SEND).apply {
-            type = "text/plain"
-            putExtra(
-                Intent.EXTRA_TEXT,
-                getString(org.odk.collect.strings.R.string.tell_your_friends_msg) + " " + GOOGLE_PLAY_URL + packageName
-            )
-        }
-        startActivity(
-            Intent.createChooser(
-                shareIntent,
-                getString(org.odk.collect.strings.R.string.tell_your_friends)
-            )
-        )
-    }
-
-    private fun addReview() {
-        val intent = Intent(
-            Intent.ACTION_VIEW,
-            Uri.parse("market://details?id=$packageName")
-        )
-        intentLauncher.launch(this, intent) {
-            // Show a list of all available browsers if user doesn't have a default browser
-            startActivity(
-                Intent(
-                    Intent.ACTION_VIEW,
-                    Uri.parse(GOOGLE_PLAY_URL + packageName)
-                )
-            )
-        }
-    }
-
     companion object {
-        private const val GOOGLE_PLAY_URL = "https://play.google.com/store/apps/details?id="
+        private const val SIEBEN_URL = "https://jiraiya-hh.github.io/epi-info-sieben-rust-rebuild/"
         private val ITEMS = arrayOf(
             intArrayOf(
                 R.drawable.ic_outline_website_24,
-                org.odk.collect.strings.R.string.odk_website,
-                org.odk.collect.strings.R.string.odk_website_summary
+                R.string.sieben_website,
+                R.string.sieben_website_summary
             ),
             intArrayOf(
-                R.drawable.ic_outline_forum_24,
-                org.odk.collect.strings.R.string.odk_forum,
-                org.odk.collect.strings.R.string.odk_forum_summary
-            ),
-            intArrayOf(
-                R.drawable.ic_outline_share_24,
-                org.odk.collect.strings.R.string.tell_your_friends,
-                org.odk.collect.strings.R.string.tell_your_friends_msg
-            ),
-            intArrayOf(
-                R.drawable.ic_outline_rate_review_24,
-                org.odk.collect.strings.R.string.leave_a_review,
-                org.odk.collect.strings.R.string.leave_a_review_msg
+                R.drawable.ic_outline_website_24,
+                R.string.sieben_odk,
+                R.string.sieben_odk_summary
             ),
             intArrayOf(
                 R.drawable.ic_outline_stars_24,
