@@ -58,9 +58,9 @@ android {
         applicationId('io.github.jiraiya_hh.epiinfosieben.collect')
         minSdk libs.versions.minSdk.get().toInteger()
         targetSdkVersion libs.versions.targetSdk.get().toInteger()
-        versionCode project.hasProperty('versionCode') ? project.getProperties()['versionCode'].toInteger() : 2
+        versionCode project.hasProperty('versionCode') ? project.getProperties()['versionCode'].toInteger() : 3
         // our own count; what it is made from: git describe
-        versionName "0.2.0"
+        versionName "0.2.1"
         testInstrumentationRunner('androidx.test.runner.AndroidJUnitRunner')
         vectorDrawables.useSupportLibrary = true
     }
