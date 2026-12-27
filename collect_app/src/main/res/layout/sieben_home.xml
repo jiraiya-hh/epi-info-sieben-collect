@@ -38,13 +38,22 @@
                     android:textAppearance="?textAppearanceHeadline6" />
 
                 <com.google.android.material.button.MaterialButton
-                    android:id="@+id/open_file"
+                    android:id="@+id/scan"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="24dp"
                     android:minHeight="64dp"
-                    android:text="@string/sieben_open_file"
+                    android:text="@string/sieben_scan"
                     android:textSize="18sp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/open_file"
+                    style="?borderlessButtonStyle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:minHeight="48dp"
+                    android:text="@string/sieben_open_file" />
             </LinearLayout>
 
             <LinearLayout
@@ -53,13 +62,29 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical" />
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/open_another"
-                style="?borderlessButtonStyle"
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:id="@+id/another"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:minHeight="48dp"
-                android:text="@string/sieben_open_file" />
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/scan_another"
+                    style="?borderlessButtonStyle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:text="@string/sieben_scan" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/open_another"
+                    style="?borderlessButtonStyle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:text="@string/sieben_open_file" />
+            </LinearLayout>
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

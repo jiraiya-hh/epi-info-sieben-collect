@@ -13,24 +13,30 @@ import org.odk.collect.android.mainmenu.MainMenuActivity
 import org.odk.collect.strings.localization.LocalizedActivity
 import timber.log.Timber
 
-/** A file from the base, tapped in a messenger or chosen on our own screen. */
+/** A file from the base, tapped in a messenger or chosen on our own screen; or its code. */
 class OpenFileActivity : LocalizedActivity() {
     private val work by lazy { DaggerUtils.getComponent(this).scheduler() }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val file = file()
-        if (file == null) {
+        val from = from()
+        if (from == null) {
             say(getString(TEXT.sieben_no_file))
             return
         }
         work.immediate(
-            { runCatching { Base.prepare(this); Base(this).open(file) } },
+            { runCatching { Base.prepare(this); open(from) } },
             { result -> if (!isFinishing && !isDestroyed) result.fold(::opened, ::failed) }
         )
     }
 
-    private fun file(): Uri? = when (intent.action) {
+    private fun open(from: Uri): FromBase {
+        val base = Base(this)
+        val code = intent.getStringExtra(CODE) ?: from.toString().takeIf { from.scheme == "sieben" }
+        return if (code == null) base.open(from) else base.scan(code)
+    }
+
+    private fun from(): Uri? = when (intent.action) {
         Intent.ACTION_SEND ->
             IntentCompat.getParcelableExtra(intent, Intent.EXTRA_STREAM, Uri::class.java)
         else -> intent.data
@@ -81,6 +87,17 @@ class OpenFileActivity : LocalizedActivity() {
         val home = Intent(this, MainMenuActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         startActivities(arrayOf(home, fillIn(this, blank)))
         finish()
+    }
+
+    companion object {
+        private const val CODE = "code"
+
+        /** For a code scanned on our own screen, whatever is in it. */
+        fun scanned(context: Context, code: String): Intent =
+            Intent(context, OpenFileActivity::class.java)
+                .setAction(Intent.ACTION_VIEW)
+                .setData(Uri.EMPTY)
+                .putExtra(CODE, code)
     }
 }
 

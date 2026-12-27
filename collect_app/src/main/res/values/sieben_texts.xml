@@ -19,7 +19,7 @@
     <string name="sieben_odk_summary">ODK fills in and keeps the records. This app is not from the ODK team: ask us, not them, when something is wrong.</string>
     <string name="sieben_later">Later</string>
     <string name="sieben_open_file">Open a file from the base</string>
-    <string name="sieben_nothing_yet">The base sends you a file that ends in .sieben, by a messenger or by email. Tap it there, or open it here.</string>
+    <string name="sieben_nothing_yet">Go to the base, join its Wi-Fi, and scan the code it shows. Far away? The base sends you a file that ends in .sieben: tap it in your messenger, or open it here.</string>
     <string name="sieben_form_ready">The form is on this phone. You can fill it in without internet.</string>
     <string name="sieben_who">Your name or place</string>
     <string name="sieben_who_why">The base sees it with your records. You type it once.</string>
@@ -30,6 +30,21 @@
     <string name="sieben_no_room">The phone is full. Nothing is lost. Make some room, then try again.</string>
     <string name="sieben_no_files_app">This phone has no app to choose a file. Open the file in your messenger instead.</string>
     <string name="sieben_not_listening">The records could not be locked for sending. They are safe on this phone. Restart the phone, then try again.</string>
+    <string name="sieben_scan">Scan the base\'s code</string>
+    <string name="sieben_other_code">This is not the code of a base. In Epi Info Sieben, the base opens Collect with phones and starts receiving.</string>
+    <string name="sieben_not_there">The base did not answer. Your records are safe on this phone.\n\nJoin the base\'s Wi-Fi and ask if it is receiving. If the base has a new code, scan it.</string>
+    <string name="sieben_refused">The base refused this. Your records are safe on this phone.</string>
+    <string name="sieben_try_again">Try again</string>
+    <string name="sieben_as_file">Send as a file</string>
+    <string name="sieben_wait_wifi">Send again when you are on the base\'s Wi-Fi.</string>
+    <plurals name="sieben_has_it">
+        <item quantity="one">The base has it: %d record.</item>
+        <item quantity="other">The base has them: %d records.</item>
+    </plurals>
+    <plurals name="sieben_not_taken">
+        <item quantity="one">%d record was not taken. It is safe on this phone.</item>
+        <item quantity="other">%d records were not taken. They are safe on this phone.</item>
+    </plurals>
     <plurals name="sieben_open">
         <item quantity="one">%d record to send</item>
         <item quantity="other">%d records to send</item>

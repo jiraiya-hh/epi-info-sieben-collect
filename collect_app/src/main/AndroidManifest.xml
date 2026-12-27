@@ -116,6 +116,13 @@ the specific language governing permissions and limitations under the License.
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:scheme="content" android:mimeType="application/octet-stream" />
             </intent-filter>
+            <!-- the page behind the base's code, when a camera scanned it -->
+            <intent-filter android:label="@string/collect_app_name">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="sieben" />
+            </intent-filter>
         </activity>
 
         <activity

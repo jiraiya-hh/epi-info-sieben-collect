@@ -24,14 +24,18 @@ import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.journeyapps.barcodescanner.ScanContract
+import com.journeyapps.barcodescanner.ScanOptions
 import org.odk.collect.android.R
 import org.odk.collect.android.activities.AboutActivity
 import org.odk.collect.android.activities.DeleteFormsActivity
+import org.odk.collect.android.activities.ScannerWithFlashlightActivity
 import org.odk.collect.android.databinding.SiebenFormBinding
 import org.odk.collect.android.databinding.SiebenHomeBinding
 import org.odk.collect.android.formmanagement.FormFillingIntentFactory
 import org.odk.collect.android.injection.DaggerUtils
 import org.odk.collect.android.preferences.screens.ProjectPreferencesActivity
+import org.odk.collect.permissions.PermissionListener
 import timber.log.Timber
 import java.io.File
 
@@ -61,6 +65,11 @@ class HomeFragment : Fragment(), MenuProvider {
         }
     }
 
+    private val scanCode = registerForActivityResult(ScanContract()) { result ->
+        // nothing: the person went back
+        result.contents?.let { leave(OpenFileActivity.scanned(requireContext(), it)) }
+    }
+
     override fun onCreateView(inflater: LayoutInflater, parent: ViewGroup?, state: Bundle?): View {
         val made = SiebenHomeBinding.inflate(inflater, parent, false)
         screen = made
@@ -70,6 +79,8 @@ class HomeFragment : Fragment(), MenuProvider {
         activity.addMenuProvider(this, viewLifecycleOwner)
         made.openFile.setOnClickListener { chooseFile() }
         made.openAnother.setOnClickListener { chooseFile() }
+        made.scan.setOnClickListener { scanCode() }
+        made.scanAnother.setOnClickListener { scanCode() }
         return made.root
     }
 
@@ -117,6 +128,22 @@ class HomeFragment : Fragment(), MenuProvider {
         }
     }
 
+    private fun scanCode() {
+        if (working || leaving) return
+        val permissions = DaggerUtils.getComponent(requireActivity()).permissionsProvider()
+        val scan = ScanOptions()
+            .setCaptureActivity(ScannerWithFlashlightActivity::class.java)
+            .setDesiredBarcodeFormats(ScanOptions.QR_CODE)
+        permissions.requestCameraPermission(
+            requireActivity(),
+            object : PermissionListener {
+                override fun granted() {
+                    if (isAdded) scanCode.launch(scan)
+                }
+            }
+        )
+    }
+
     /** Do this beside the screen, then show the result, if the screen is still there. */
     private fun <T> beside(job: () -> T, done: () -> Unit = {}, show: (T) -> Unit) {
         work.immediate({ runCatching(job) }, { result ->
@@ -147,7 +174,7 @@ class HomeFragment : Fragment(), MenuProvider {
         val screen = screen ?: return
         this.forms = forms
         screen.nothingYet.isVisible = forms.isEmpty()
-        screen.openAnother.isVisible = forms.isNotEmpty()
+        screen.another.isVisible = forms.isNotEmpty()
         screen.forms.removeAllViews()
         forms.forEach { form ->
             val card = SiebenFormBinding.inflate(layoutInflater, screen.forms, true)
@@ -175,7 +202,13 @@ class HomeFragment : Fragment(), MenuProvider {
         card.send.setText(if (toSend > 0) TEXT.sieben_send else TEXT.sieben_send_again)
         card.send.setOnClickListener { send(card, form) }
         card.note.isVisible = card.send.isVisible
-        card.note.setText(if (toSend > 0) TEXT.sieben_once else TEXT.sieben_wait)
+        card.note.setText(
+            when {
+                toSend > 0 -> TEXT.sieben_once
+                form.wifi -> TEXT.sieben_wait_wifi
+                else -> TEXT.sieben_wait
+            }
+        )
         card.arrived.isVisible = form.arrived > 0
         card.arrived.text = count(PLURAL.sieben_arrived, form.arrived)
     }
@@ -200,32 +233,48 @@ class HomeFragment : Fragment(), MenuProvider {
     private fun correct(draft: Draft) =
         leave(FormFillingIntentFactory.editDraftFormIntent(requireContext(), draft.uri))
 
+    /**
+     * Over the Wi-Fi when the base showed its code, else in a file. The base is looked for first:
+     * while it does not answer, the records stay open and can be corrected.
+     */
     private fun send(card: SiebenFormBinding, form: SiebenForm) {
         if (form.name.isEmpty()) {
             askName(TEXT.sieben_send) { send(card, form.copy(name = it)) }
             return
         }
-        act({ base.close(form) }) { closed ->
-            when {
-                closed.needCheck > 0 -> sayNeedCheck(form, closed)
-                closed.notHandedOver > 0 -> say(notHandedOver(closed))
-                else -> share(form)
-            }
+        if (form.wifi) {
+            overWifi(form)
+        } else {
+            close(form, ::share)
         }
         card.send.setText(TEXT.sieben_locking)
     }
 
+    private fun overWifi(form: SiebenForm) = act({ base.answers(form) }) { there ->
+        if (there) close(form, ::deliver) else askAnotherWay(form)
+    }
+
+    /** Close the records, then send them this way. */
+    private fun close(form: SiebenForm, sendOff: (SiebenForm) -> Unit) =
+        act({ base.close(form) }) { closed ->
+            when {
+                closed.needCheck > 0 -> sayNeedCheck(form, closed, sendOff)
+                closed.notHandedOver > 0 -> say(notHandedOver(closed))
+                else -> sendOff(form)
+            }
+        }
+
     private fun notHandedOver(closed: Closed) =
         "${count(PLURAL.sieben_left, closed.notHandedOver)}\n\n${closed.why}".trim()
 
-    private fun sayNeedCheck(form: SiebenForm, closed: Closed) {
+    private fun sayNeedCheck(form: SiebenForm, closed: Closed, sendOff: (SiebenForm) -> Unit) {
         var words = count(PLURAL.sieben_need_answer, closed.needCheck)
         if (closed.notHandedOver > 0) words += "\n\n${notHandedOver(closed)}"
         val question = MaterialAlertDialogBuilder(requireContext())
             .setMessage(words)
             .setPositiveButton(TEXT.sieben_correct) { _, _ -> correct(form) }
         if (closed.ready > 0) {
-            question.setNegativeButton(TEXT.sieben_send_others) { _, _ -> share(form) }
+            question.setNegativeButton(TEXT.sieben_send_others) { _, _ -> sendOff(form) }
         }
         question.show()
     }
@@ -254,6 +303,25 @@ class HomeFragment : Fragment(), MenuProvider {
             dialog.dismiss()
             act({ base.call(text) }) { then(text) }
         }
+    }
+
+    /** To the base that has just answered. */
+    private fun deliver(form: SiebenForm) = act({ base.deliver(form) }) { say(delivered(it)) }
+
+    private fun delivered(what: Delivered): String {
+        val arrived = if (what.arrived > 0) count(PLURAL.sieben_has_it, what.arrived) else ""
+        val left = if (what.left > 0) count(PLURAL.sieben_not_taken, what.left) else ""
+        val words = listOf(arrived, left).filter { it.isNotEmpty() } + what.notes
+        return words.joinToString("\n\n").ifEmpty { getString(TEXT.sieben_nothing_to_send) }
+    }
+
+    private fun askAnotherWay(form: SiebenForm) {
+        MaterialAlertDialogBuilder(requireContext())
+            .setMessage(TEXT.sieben_not_there)
+            .setPositiveButton(TEXT.sieben_try_again) { _, _ -> overWifi(form) }
+            .setNegativeButton(TEXT.sieben_as_file) { _, _ -> close(form, ::share) }
+            .setNeutralButton(TEXT.sieben_scan) { _, _ -> scanCode() }
+            .show()
     }
 
     private fun share(form: SiebenForm) = act({ base.files(form) }) { files ->
@@ -290,6 +358,8 @@ class HomeFragment : Fragment(), MenuProvider {
     private fun say(words: String) {
         MaterialAlertDialogBuilder(requireContext())
             .setMessage(words)
+            // a stray tap beside it must not take the words away
+            .setCancelable(false)
             .setPositiveButton(STRINGS.ok, null)
             .show()
     }

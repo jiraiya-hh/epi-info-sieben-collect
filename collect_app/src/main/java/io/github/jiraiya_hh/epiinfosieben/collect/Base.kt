@@ -42,6 +42,8 @@ data class SiebenForm(
     /** Locked in a file, but the base has not confirmed them. */
     val noReceipt: Int,
     val arrived: Int,
+    /** The base showed its code: records can go to it over the same Wi-Fi. */
+    val wifi: Boolean,
     /** Why this form cannot be used; empty when all is well. */
     val wrong: String
 )
@@ -58,8 +60,11 @@ data class Draft(val uri: Uri, val words: String)
 /** How far the records came on their way to a file. [why]: of those not handed over. */
 data class Closed(val ready: Int, val needCheck: Int, val notHandedOver: Int, val why: String)
 
+/** What came of sending over the Wi-Fi. [left]: records the base did not take, [notes] why. */
+data class Delivered(val arrived: Int, val left: Int, val notes: List<String>)
+
 /** Said to the person as it is. */
-class CannotDo(message: String) : Exception(message)
+open class CannotDo(message: String) : Exception(message)
 
 /**
  * Brings together ODK's part, which fills in and keeps the records, and the Rust part, which
@@ -68,6 +73,7 @@ class CannotDo(message: String) : Exception(message)
  */
 class Base(private val context: Context) {
     private val odk = DaggerUtils.getComponent(context)
+    private val wifi = Wifi(context)
     private val project by lazy { odk.currentProjectProvider().requireCurrentProject().uuid }
 
     /** The Rust part listens inside the phone while the app runs. Again: does nothing. */
@@ -97,6 +103,7 @@ class Base(private val context: Context) {
             closed = closed.size,
             noReceipt = json.optInt("waiting"),
             arrived = json.optInt("arrived"),
+            wifi = wifi.place(id) != null,
             wrong = json.optString("wrong")
         )
     }
@@ -123,9 +130,21 @@ class Base(private val context: Context) {
     }
 
     /** Open a file from the base: a form, or a receipt. */
-    fun open(file: Uri): FromBase {
+    fun open(file: Uri): FromBase = open { read(file) }
+
+    /** The code of a base on the same Wi-Fi: take its form, and remember where the base is. */
+    fun scan(code: String): FromBase {
+        val place = Wifi.read(code) ?: throw CannotDo(context.getString(TEXT.sieben_other_code))
+        val opened = open { wifi.form(place) }
+        // only now: a form that names another base than before was refused
+        if (opened !is FromBase.Form) return opened
+        wifi.keep(opened.form.id, place)
+        return FromBase.Form(opened.form.copy(wifi = true))
+    }
+
+    private fun open(file: () -> ByteArray): FromBase {
         listen()
-        val answer = said(Native.open(read(file)))
+        val answer = said(Native.open(file()))
         if (answer.has("arrived")) {
             return FromBase.Receipt(answer.getString("title"), answer.getInt("arrived"))
         }
@@ -220,6 +239,26 @@ class Base(private val context: Context) {
         val stamp = SimpleDateFormat("yyyyMMdd_HHmm", Locale.ROOT).format(Date())
         val files = said(Native.make(form.id, folder.path, stamp)).getJSONArray("files")
         return (0 until files.length()).map { File(files.getString(it)) }
+    }
+
+    /** Whether the base of this form is receiving on this Wi-Fi now. */
+    fun answers(form: SiebenForm): Boolean = wifi.place(form.id)?.let(wifi::answers) ?: false
+
+    /**
+     * Send every record the base has not confirmed, over the Wi-Fi. Each answer is a receipt; a
+     * record without one stays here.
+     */
+    fun deliver(form: SiebenForm): Delivered {
+        val place = wifi.place(form.id) ?: throw NotThere(context.getString(TEXT.sieben_not_there))
+        val before = forms().first { it.id == form.id }.noReceipt
+        val notes = files(form).flatMap { file ->
+            val answer = wifi.send(place, file)
+            answer.receipt?.let { said(Native.open(it)) }
+            if (!file.delete()) Timber.w("A file that was sent is still there: ${file.name}")
+            answer.notes
+        }
+        val left = forms().first { it.id == form.id }.noReceipt
+        return Delivered(before - left, left, notes)
     }
 
     fun call(name: String) {
