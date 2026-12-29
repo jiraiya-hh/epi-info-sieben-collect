@@ -44,6 +44,9 @@ public final class Native {
 	/** Locks the waiting records. JSON: "files" and "records", or "wrong". */
 	public static native String make(String form, String folder, String stamp);
 
+	/** The base lost its records: its receipts no longer count. */
+	public static native String again(String form);
+
 	/** Keeps the name of the person or place. */
 	public static native String call(String name);
 

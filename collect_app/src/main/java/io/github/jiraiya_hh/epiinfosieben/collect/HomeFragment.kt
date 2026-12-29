@@ -102,6 +102,7 @@ class HomeFragment : Fragment(), MenuProvider {
     override fun onMenuItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {
             R.id.sieben_name -> askName(TEXT.sieben_save) {}
+            R.id.sieben_everything -> sendEverything()
             R.id.sieben_delete -> open(DeleteFormsActivity::class.java)
             R.id.sieben_settings -> open(ProjectPreferencesActivity::class.java)
             R.id.sieben_about -> open(AboutActivity::class.java)
@@ -313,6 +314,31 @@ class HomeFragment : Fragment(), MenuProvider {
         val left = if (what.left > 0) count(PLURAL.sieben_not_taken, what.left) else ""
         val words = listOf(arrived, left).filter { it.isNotEmpty() } + what.notes
         return words.joinToString("\n\n").ifEmpty { getString(TEXT.sieben_nothing_to_send) }
+    }
+
+    /** The base lost its records and asks for them. Of several forms, the person chooses. */
+    private fun sendEverything() = act({ base.canGoAgain() }) { found ->
+        when (found.size) {
+            0 -> say(getString(TEXT.sieben_nothing_to_send))
+            1 -> askEverything(found[0].first, found[0].second)
+            else -> MaterialAlertDialogBuilder(requireContext())
+                .setTitle(TEXT.sieben_everything)
+                .setItems(found.map { it.first.title }.toTypedArray()) { _, n ->
+                    askEverything(found[n].first, found[n].second)
+                }
+                .show()
+        }
+    }
+
+    private fun askEverything(form: SiebenForm, records: Int) {
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(TEXT.sieben_everything)
+            .setMessage(count(PLURAL.sieben_everything_why, records))
+            .setPositiveButton(TEXT.sieben_send) { _, _ ->
+                act({ base.again(form) }) { if (form.wifi) overWifi(form) else share(form) }
+            }
+            .setNegativeButton(STRINGS.cancel, null)
+            .show()
     }
 
     private fun askAnotherWay(form: SiebenForm) {

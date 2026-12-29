@@ -37,6 +37,11 @@
     <string name="sieben_try_again">Try again</string>
     <string name="sieben_as_file">Send as a file</string>
     <string name="sieben_wait_wifi">Send again when you are on the base\'s Wi-Fi.</string>
+    <string name="sieben_everything">Send everything again</string>
+    <plurals name="sieben_everything_why">
+        <item quantity="one">Only when the base lost its records and asks for them. %d record goes again. The base keeps it once.</item>
+        <item quantity="other">Only when the base lost its records and asks for them. %d records go again. The base keeps each one once.</item>
+    </plurals>
     <plurals name="sieben_has_it">
         <item quantity="one">The base has it: %d record.</item>
         <item quantity="other">The base has them: %d records.</item>

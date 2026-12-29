@@ -261,6 +261,33 @@ class Base(private val context: Context) {
         return Delivered(before - left, left, notes)
     }
 
+    /** Records that went out from this phone and are still on it. */
+    private fun sent(form: String): List<Instance> =
+        odk.instancesRepositoryProvider().create(project).allNotDeleted
+            .filter { it.formId == form && it.status == Instance.STATUS_SUBMITTED }
+
+    /** The forms with records that can go to the base once more, and how many. */
+    fun canGoAgain(): List<Pair<SiebenForm, Int>> =
+        forms().filter { it.wrong.isEmpty() }.map { it to sent(it.id).size }.filter { it.second > 0 }
+
+    /**
+     * The base lost its records: hand all of them to the Rust part once more. Cut short, it can be
+     * done again; the base takes no record twice.
+     */
+    fun again(form: SiebenForm) = synchronized(CLOSING) {
+        listen()
+        if (!Native.serving()) throw CannotDo(context.getString(TEXT.sieben_not_listening))
+        val wrong = Native.again(form.id)
+        if (wrong.isNotEmpty()) throw CannotDo(wrong)
+        val results = written {
+            odk.instancesDataService().sendInstances(
+                project, sent(form.id), "", "${form.url}/submission", false, "", { false }
+            )
+        }
+        val failed = results.filterIsInstance<InstanceUploadResult.Error>().firstOrNull()
+        if (failed != null) throw CannotDo(failed.exception.message.orEmpty())
+    }
+
     fun call(name: String) {
         val wrong = Native.call(name)
         if (wrong.isNotEmpty()) throw CannotDo(wrong)
